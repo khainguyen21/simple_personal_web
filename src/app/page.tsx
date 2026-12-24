@@ -1,30 +1,46 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Portrait } from "@/components/Portrait";
 import { PreviewLink } from "@/components/PreviewLink";
-import { journalByYear, photoCount } from "@/data/photos";
+import { journalByYear, latestPhotos, monthLabel, photoCount } from "@/data/photos";
 import { links, profile, projects, work, type Entry } from "@/data/site";
 
-function EntryList({ entries }: { entries: Entry[] }) {
+/** Work and Projects: the date on the left, what happened on the right. */
+function Timeline({ entries }: { entries: Entry[] }) {
   return (
-    <ul className="list">
+    <ol className="timeline">
       {entries.map((e) => (
-        <li key={`${e.role}-${e.name}`}>
-          {e.role ? <span className="muted">{e.role} at </span> : null}
-          {e.href ? (
-            <PreviewLink href={e.href} preview={e.preview}>
-              {e.name}
-            </PreviewLink>
-          ) : (
-            <span>{e.name}</span>
-          )}
+        <li key={`${e.when}-${e.role ?? ""}-${e.name}`}>
+          <span className={`when${e.when === "Live" ? " is-live" : ""}`}>{e.when}</span>
+          <div className="what">
+            <p className="what-title">
+              {e.role ? <>{e.role}, </> : null}
+              {e.href ? (
+                <a
+                  className="inline-link"
+                  href={e.href}
+                  target="_blank"
+                  rel="noopener"
+                >
+                  {e.name}
+                </a>
+              ) : (
+                e.name
+              )}
+              {e.context ? <span className="muted"> · {e.context}</span> : null}
+            </p>
+            <p className="what-note">{e.note}</p>
+            {e.stack ? <p className="what-stack">{e.stack.join(" · ")}</p> : null}
+          </div>
         </li>
       ))}
-    </ul>
+    </ol>
   );
 }
 
 export default function Home() {
   const latestYear = photoCount > 0 ? journalByYear()[0] : null;
+  const recent = latestPhotos(4);
 
   return (
     <div className="home">
@@ -51,13 +67,42 @@ export default function Home() {
 
         <section aria-labelledby="work">
           <h2 id="work">Work</h2>
-          <EntryList entries={work} />
+          <Timeline entries={work} />
         </section>
 
         <section aria-labelledby="projects">
           <h2 id="projects">Projects</h2>
-          <EntryList entries={projects} />
+          <Timeline entries={projects} />
         </section>
+
+        {/* Appears once the journal has its first photo. */}
+        {recent.length > 0 && (
+          <section aria-labelledby="lately">
+            <div className="section-head">
+              <h2 id="lately">Lately</h2>
+              <Link href="/photos" className="more">
+                Photo journal<span aria-hidden="true"> →</span>
+              </Link>
+            </div>
+            <ul className="recent">
+              {recent.map((photo) => (
+                <li key={photo.month}>
+                  <Link
+                    href={`/photos#y${photo.month.slice(0, 4)}`}
+                    className="recent-frame"
+                    aria-label={`${monthLabel(photo.month)}: ${photo.alt}`}
+                  >
+                    <Image src={photo.src} alt="" fill sizes="110px" />
+                  </Link>
+                  <span className="recent-label">
+                    {monthLabel(photo.month)}
+                    {photo.place ? <span className="muted">{photo.place}</span> : null}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
       </main>
 
       <footer className="footer">

@@ -1,36 +1,161 @@
 /* ------------------------------------------------------------------
-   Theme: warm paper + forest green.
-   One green, taken from the trees in Khai's portrait, carries the
-   portrait, headings, bullets and underlines. Dark mode is the same
-   idea at night.
+   Palettes: two quiet colours that sit close together, plus one
+   "pop" from the opposite side of the colour wheel. The pop is used
+   sparingly (the Live chip, link hovers, selection, focus) so the eye
+   knows where to look.
+
+   --accent    the quiet second colour: headings, portrait, underlines
+   --pop       the complement, used only as a fill
+   --pop-ink   text colour that sits on top of --pop
+   --mark      highlighter band behind a hovered link
+
+   <html data-palette> picks one of three; <html data-theme="dark">
+   swaps it to its night version. Blazer is the default.
    ------------------------------------------------------------------ */
+
+/* 1. Blazer: blazer blue + navy, one touch of lemon */
 :root {
-  --bg: #f3f1ea;
-  --surface: #fbfaf6;
-  --ink: #1d2619;
-  --muted: #6b6f63;
-  --faint: #a7a99f;
-  --line: #d9d6cb;
-  --accent: #1f6a3a;
-  --accent-soft: rgb(31 106 58 / 35%);
-  --frame: #e8e5db;
-  --shadow: 0 1px 2px rgb(29 38 25 / 6%), 0 12px 32px -8px rgb(29 38 25 / 18%);
+  --bg: #f1f3f7;
+  --surface: #fafbfd;
+  --ink: #14204a;
+  --muted: #576283;
+  --faint: #9aa2b8;
+  --line: #d5dae6;
+  --accent: #2d5bb9;
+  --accent-soft: rgb(45 91 185 / 30%);
+  --pop: #f6dc2b;
+  --pop-ink: #14204a;
+  --pop-soft: rgb(246 220 43 / 45%);
+  --mark: rgb(246 220 43 / 70%);
+  --frame: #e3e7f0;
+  --shadow: 0 1px 2px rgb(20 32 74 / 6%), 0 12px 32px -8px rgb(20 32 74 / 18%);
   color-scheme: light;
 }
-
-/* Dark: only when the visitor picks it with the toggle. Light is the default. */
 :root[data-theme="dark"] {
-  --bg: #121610;
-  --surface: #1a1f17;
-  --ink: #e7e5dc;
-  --muted: #9a9e92;
-  --faint: #5d6258;
-  --line: #2c3228;
-  --accent: #8fd3a1;
-  --accent-soft: rgb(143 211 161 / 35%);
-  --frame: #1d2319;
+  --bg: #0d1532;
+  --surface: #131c40;
+  --ink: #e7ebf6;
+  --muted: #98a2c0;
+  --faint: #5a6485;
+  --line: #243059;
+  --accent: #82a6f2;
+  --accent-soft: rgb(130 166 242 / 35%);
+  --pop: #ffe347;
+  --pop-ink: #0d1532;
+  --pop-soft: rgb(255 227 71 / 30%);
+  --mark: rgb(255 227 71 / 24%);
+  --frame: #172148;
   --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 16px 40px -8px rgb(0 0 0 / 55%);
   color-scheme: dark;
+}
+
+/* 2. Roaster: deep teal + cream, a little orange */
+:root[data-palette="roaster"] {
+  --bg: #f4eee1;
+  --surface: #fbf8f0;
+  --ink: #0f2e2c;
+  --muted: #5d6a64;
+  --faint: #a3a89d;
+  --line: #ddd5c3;
+  --accent: #135f5a;
+  --accent-soft: rgb(19 95 90 / 30%);
+  --pop: #ee6a22;
+  --pop-ink: #fff7ec;
+  --pop-soft: rgb(238 106 34 / 30%);
+  --mark: rgb(238 106 34 / 38%);
+  --frame: #ebe3d1;
+  --shadow: 0 1px 2px rgb(15 46 44 / 6%), 0 12px 32px -8px rgb(15 46 44 / 18%);
+}
+:root[data-palette="roaster"][data-theme="dark"] {
+  --bg: #0b1f1e;
+  --surface: #112a28;
+  --ink: #eee7d6;
+  --muted: #9ba69f;
+  --faint: #5a6763;
+  --line: #1f3f3c;
+  --accent: #6cc6b9;
+  --accent-soft: rgb(108 198 185 / 35%);
+  --pop: #ff8642;
+  --pop-ink: #0b1f1e;
+  --pop-soft: rgb(255 134 66 / 30%);
+  --mark: rgb(255 134 66 / 26%);
+  --frame: #14302d;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 16px 40px -8px rgb(0 0 0 / 55%);
+}
+
+/* 3. Orchid: cream + ink, a pop of orchid pink */
+:root[data-palette="orchid"] {
+  --bg: #f6f1e7;
+  --surface: #fcf9f3;
+  --ink: #1d1b23;
+  --muted: #67636d;
+  --faint: #aaa5a6;
+  --line: #ded7ca;
+  --accent: #2b2833;
+  --accent-soft: rgb(43 40 51 / 25%);
+  --pop: #d9479f;
+  --pop-ink: #fff5fa;
+  --pop-soft: rgb(217 71 159 / 28%);
+  --mark: rgb(217 71 159 / 32%);
+  --frame: #ece5d7;
+  --shadow: 0 1px 2px rgb(29 27 35 / 6%), 0 12px 32px -8px rgb(29 27 35 / 18%);
+}
+:root[data-palette="orchid"][data-theme="dark"] {
+  --bg: #17161c;
+  --surface: #1f1e25;
+  --ink: #f1eadc;
+  --muted: #a29d98;
+  --faint: #625e63;
+  --line: #312f37;
+  --accent: #ebe3d3;
+  --accent-soft: rgb(235 227 211 / 30%);
+  --pop: #f27cc6;
+  --pop-ink: #17161c;
+  --pop-soft: rgb(242 124 198 / 30%);
+  --mark: rgb(242 124 198 / 24%);
+  --frame: #222027;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 16px 40px -8px rgb(0 0 0 / 55%);
+}
+
+/* Palette picker: three swatches beside the theme toggle, for choosing a palette */
+.palette-picker {
+  position: fixed;
+  top: 14px;
+  right: 54px;
+  z-index: 15;
+  display: flex;
+  gap: 4px;
+  height: 34px;
+  align-items: center;
+}
+.palette-picker button {
+  position: relative;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--swatch-base);
+  cursor: pointer;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+/* The quiet colour fills the swatch; the pop is a small dot in its corner */
+.palette-picker button::after {
+  content: "";
+  position: absolute;
+  right: 3px;
+  bottom: 3px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--swatch-pop);
+}
+.palette-picker button:hover {
+  transform: scale(1.08);
+}
+.palette-picker button[aria-pressed="true"] {
+  box-shadow: 0 0 0 2px var(--bg), 0 0 0 3.5px var(--ink);
 }
 
 /* Theme toggle: moon in light mode, sun in dark mode */
@@ -120,12 +245,12 @@ a {
 }
 
 ::selection {
-  background: var(--accent);
-  color: var(--bg);
+  background: var(--pop);
+  color: var(--pop-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--pop);
   outline-offset: 3px;
   border-radius: 2px;
 }
@@ -165,12 +290,17 @@ a {
   background: var(--accent-soft);
   transition: background-color 0.2s;
 }
+.inline-link {
+  background: linear-gradient(var(--mark), var(--mark)) no-repeat 0 100% / 0% 45%;
+  transition: background-size 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.inline-link:hover,
+.inline-link:focus-visible {
+  background-size: 100% 45%;
+}
 .inline-link:hover::after,
 .inline-link:focus-visible::after {
   background: var(--accent);
-}
-.inline-link:hover {
-  color: var(--accent);
 }
 
 /* ------------------------------ Home ------------------------------ */
@@ -189,13 +319,18 @@ a {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     grid-template-rows: 1fr auto;
     column-gap: 72px;
-    align-items: center;
+    align-items: start;
     padding: 64px 40px 32px;
+  }
+  /* The portrait stays in view, centred, while the text column scrolls past it. */
+  .home .portrait {
+    position: sticky;
+    top: max(64px, calc(50svh - 240px));
   }
 }
 
 .intro {
-  max-width: 420px;
+  max-width: 440px;
 }
 
 .intro h1 {
@@ -218,7 +353,7 @@ a {
 }
 
 .intro section {
-  margin-top: 30px;
+  margin-top: 34px;
 }
 
 .intro h2 {
@@ -229,22 +364,106 @@ a {
   margin-bottom: 8px;
 }
 
-.list {
-  font-size: 13.5px;
-  line-height: 1.8;
+/* Work and Projects: date on the left, details on the right */
+.timeline li {
+  display: grid;
+  grid-template-columns: 78px minmax(0, 1fr);
+  column-gap: 14px;
+  padding: 7px 0;
 }
-.list li {
-  position: relative;
-  padding-left: 18px;
+.when {
+  padding-top: 1px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
-.list li::before {
+/* "Live" gets a small dot: the project is up and in use */
+.when.is-live {
+  justify-self: start;
+  align-self: start;
+  margin-top: 1px;
+  padding: 0 8px 0 7px;
+  border-radius: 999px;
+  background: var(--pop);
+  color: var(--pop-ink);
+  font-weight: 600;
+}
+.when.is-live::before {
   content: "";
-  position: absolute;
-  left: 4px;
-  top: 0.82em;
-  width: 3px;
-  height: 3px;
-  background: var(--accent);
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  vertical-align: 1px;
+}
+.what-title {
+  font-size: 13.5px;
+  line-height: 1.55;
+}
+.what-note {
+  margin-top: 1px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+.what-stack {
+  margin-top: 3px;
+  font-size: 11.5px;
+  color: var(--faint);
+}
+
+/* Lately: the newest journal photos */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+.section-head h2 {
+  margin-bottom: 0;
+}
+.more {
+  font-size: 12px;
+  color: var(--muted);
+}
+.more:hover {
+  color: var(--ink);
+}
+.recent {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.recent li {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+}
+.recent-frame {
+  position: relative;
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: 6px;
+  overflow: hidden;
+  background: var(--frame);
+}
+.recent-frame img {
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.recent-frame:hover img {
+  transform: scale(1.04);
+}
+.recent-label {
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+.recent-label .muted {
+  display: block;
 }
 
 .footer {
@@ -265,6 +484,7 @@ a {
 .portrait {
   display: grid;
   justify-items: center;
+  align-content: start;
   gap: 16px;
 }
 
@@ -337,8 +557,8 @@ a {
     border-color 0.2s;
 }
 .pill:hover {
-  color: var(--accent);
-  border-color: var(--accent-soft);
+  color: var(--ink);
+  border-color: var(--pop);
 }
 
 @media (prefers-reduced-motion: reduce) {

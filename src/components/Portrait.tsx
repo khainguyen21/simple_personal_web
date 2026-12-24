@@ -47,7 +47,7 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
 
     let tiles: Tile[] = [];
     let size = 0;
-    let ink = "#1d2619";
+    let ink = "#2d5bb9";
     // Light is the default; dark only when chosen with the toggle (<html data-theme>).
     const isDark = () => document.documentElement.dataset.theme === "dark";
     let dark = isDark();
@@ -223,7 +223,7 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
     wrap.addEventListener("pointermove", onMove);
     wrap.addEventListener("pointerleave", onLeave);
     const themeWatch = new MutationObserver(onScheme);
-    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-palette"] });
     motionQuery.addEventListener("change", onMotion);
     return () => {
       cancelAnimationFrame(frame);

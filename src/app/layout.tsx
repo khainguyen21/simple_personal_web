@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Instrument_Serif, Schibsted_Grotesk } from "next/font/google";
+import { PalettePicker } from "@/components/PalettePicker";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { profile } from "@/data/site";
 import "./globals.css";
@@ -39,7 +40,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#f3f1ea",
+  themeColor: "#f1f3f7",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -47,10 +48,10 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     // suppressHydrationWarning: the script below may add data-theme before React hydrates.
     <html lang="en" className={`${sans.variable} ${serif.variable}`} suppressHydrationWarning>
       <head>
-        {/* Applies a saved light/dark choice before the first paint, so it never flashes. */}
+        {/* Applies a saved light/dark and palette choice before the first paint, so it never flashes. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t)}catch(e){}})()`,
+            __html: `(function(){try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.setAttribute("data-theme",t);var p=localStorage.getItem("palette");if(p==="roaster"||p==="orchid")document.documentElement.setAttribute("data-palette",p)}catch(e){}})()`,
           }}
         />
       </head>
@@ -59,6 +60,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <a className="skip" href="#main">
           Skip to content
         </a>
+        <PalettePicker />
         <ThemeToggle />
         {children}
       </body>

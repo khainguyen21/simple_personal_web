@@ -18,7 +18,7 @@ npm run build    # production build
 
 | What | Where |
 | --- | --- |
-| Bio, work, projects, links, hover cards | `src/data/site.ts` (bio sentence is in `src/app/page.tsx`) |
+| Bio, work and projects timeline, links | `src/data/site.ts` (bio sentence is in `src/app/page.tsx`) |
 | Journal photos | `public/photos/` + `src/data/photos.ts` |
 | Colours (light and dark) | top of `src/app/globals.css` |
 | Resume | `public/hong-khai-nguyen-resume.pdf` |
@@ -34,11 +34,14 @@ npm run build    # production build
    ```
 
 Months without a photo show as empty dashed frames, so you can fill the years in any order.
+The four newest photos also appear on the home page under "Lately"; that row stays hidden until
+the first photo is added.
 
-### Adding a screenshot to a hover card
+### Adding to Work or Projects
 
-Save a 2:1 screenshot (e.g. 800×400) to `public/previews/` and add `image: "/previews/name.jpg"` to that
-entry's `preview` in `src/data/site.ts`.
+Add an entry to `work` or `projects` in `src/data/site.ts`, newest first. `when` is the left column
+(`"2026"`, `"2025 – now"`, or `"Live"` for something people use today), `note` is one line about what
+you did, and `stack` lists the tools for a project.
 
 ## Deploy
 

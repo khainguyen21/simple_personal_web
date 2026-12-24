@@ -9,11 +9,21 @@ export type Preview = {
   image?: string;
 };
 
+/** One row of the Work or Projects timeline. */
 export type Entry = {
+  /** Left column: a year, a range like "2025 – now", or "Live". */
+  when: string;
+  /** Job title, shown before the place ("Vice President, EVC CS Club"). Leave out for projects. */
   role?: string;
+  /** The linked name: where you worked, or the project. */
   name: string;
   href?: string;
-  preview?: Preview;
+  /** Shown after the name in muted text, e.g. the hackathon. */
+  context?: string;
+  /** One line about what you did. */
+  note: string;
+  /** Tools, for projects. */
+  stack?: string[];
 };
 
 export const profile = {
@@ -32,79 +42,68 @@ export const profile = {
     "Computer science student in San Jose looking for a backend software engineering internship.",
 };
 
+// Newest first. Dates and details come from the resume.
 export const work: Entry[] = [
   {
+    when: "2026 – now",
     role: "Vice President",
     name: "EVC CS Club",
     href: "https://www.instagram.com/evccsc/",
-    preview: {
-      title: "Vice President, EVC CS Club",
-      description: "Evergreen Valley College's computer science club. Vice president since September 2026.",
-    },
+    note: "Co-planning this year’s meetings, from Python basics to LeetCode and AI.",
   },
   {
+    when: "2025 – now",
     role: "Java Programming Tutor",
     name: "Evergreen Valley College",
     href: "https://www.evc.edu/",
-    preview: {
-      title: "Java Programming Tutor",
-      description: "Tutoring Java at Evergreen Valley College since September 2025.",
-    },
+    note: "One-on-one Java help for beginners, about 8 hours a week.",
   },
   {
+    when: "2025",
     role: "Data Science Embedded Tutor",
     name: "Evergreen Valley College",
     href: "https://www.evc.edu/",
-    preview: {
-      title: "Data Science Embedded Tutor",
-      description: "Embedded tutor for a data science course, January to May 2025.",
-    },
+    note: "Python and NumPy, from data cleaning to regression and classification.",
   },
   {
+    when: "2024",
     role: "Project Manager",
     name: "EVC CS Club",
     href: "https://www.instagram.com/evccsc/",
-    preview: {
-      title: "Project Manager, EVC CS Club",
-      description: "Project manager for the club, January to May 2024.",
-    },
+    note: "Led four people building a Raspberry Pi robot tank in eight weeks.",
   },
 ];
 
 export const projects: Entry[] = [
   {
+    when: "Live",
     name: "EVC Tutor Schedule",
     href: "https://evctutoring.com/",
-    preview: {
-      title: "EVC Tutor Schedule",
-      description: "Students search by course to see which tutors are available right now.",
-    },
+    note: "Students search by course to see which tutors are free right now.",
+    stack: ["Next.js", "TypeScript", "Supabase", "Prisma"],
   },
   {
+    when: "2026",
     name: "OnTrack",
     href: "https://plume.hackmit.org/project/bkosr-lsgra-ltfcy-ekkrm",
-    preview: {
-      title: "OnTrack · HackMIT 2026",
-      description:
-        "A React Native app for a wearable that detects freezing of gait and shows a patient’s live state.",
-    },
+    context: "HackMIT",
+    note: "Phone app for a wearable that detects Parkinson’s freezing of gait.",
+    stack: ["React Native", "TypeScript"],
   },
   {
+    when: "2026",
     name: "RoboJab",
     href: "https://devpost.com/software/robo-jab",
-    preview: {
-      title: "RoboJab · 2nd place, Best Physical AI Hack",
-      description:
-        "UC Berkeley AI Hackathon 2026. Phone video turned into a control policy for a humanoid robot.",
-    },
+    context: "2nd place, UC Berkeley AI Hackathon",
+    note: "Turned phone video into a control policy for a humanoid robot.",
+    stack: ["Unitree G1"],
   },
   {
+    when: "2025",
     name: "Learnr",
     href: "https://devpost.com/software/learnr-x8bpqd",
-    preview: {
-      title: "Learnr · Cal Hacks 12.0",
-      description: "An AI tutor. I built the voice feature: hear a lecture, interrupt to ask questions.",
-    },
+    context: "Cal Hacks 12.0",
+    note: "An AI tutor. I built the voice feature: hear a lecture, interrupt to ask questions.",
   },
 ];
 

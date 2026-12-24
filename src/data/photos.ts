@@ -53,3 +53,13 @@ export function journalByYear(): JournalYear[] {
 }
 
 export const photoCount = journal.length;
+
+/** "Oct 2026" from "2026-10". */
+export const monthLabel = (month: string) => {
+  const [y, m] = month.split("-").map(Number);
+  return `${MONTHS[m - 1]} ${y}`;
+};
+
+/** The newest photos, newest first. Used for the strip on the home page. */
+export const latestPhotos = (n: number) =>
+  [...journal].sort((a, b) => b.month.localeCompare(a.month)).slice(0, n);

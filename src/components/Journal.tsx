@@ -2,12 +2,9 @@
 
 import Image from "next/image";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { MONTHS, type JournalPhoto, type JournalYear } from "@/data/photos";
+import { MONTHS, monthLabel, type JournalPhoto, type JournalYear } from "@/data/photos";
 
-const caption = (p: JournalPhoto) => {
-  const [y, m] = p.month.split("-").map(Number);
-  return [`${MONTHS[m - 1]} ${y}`, p.place].filter(Boolean).join(" · ");
-};
+const caption = (p: JournalPhoto) => [monthLabel(p.month), p.place].filter(Boolean).join(" · ");
 
 /** Each year as a row of twelve months. Click a photo to view it large. */
 export function Journal({ years }: { years: JournalYear[] }) {
