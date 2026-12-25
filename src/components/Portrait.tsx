@@ -1,39 +1,26 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { MONTHS, type JournalYear } from "@/data/photos";
+import { useEffect, useRef } from "react";
 
-type Tile = { x: number; y: number; size: number; dist: number };
+type Tile = { x: number; y: number; size: number };
 
-const CELL = 6; // CSS px per tile
-const REPEL_RADIUS = 72;
-const REPEL_PUSH = 9;
-const DISSOLVE_MS = 520;
-
-const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
-const easeInOut = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+const CELL = 4; // CSS px per tile
+const REPEL_RADIUS = 48;
+const REPEL_PUSH = 6;
 
 /**
  * The portrait drawn as a field of small squares, darker areas as bigger squares.
- * Squares lean away from the cursor. When there are journal photos, hovering
- * dissolves the portrait into that year's twelve months.
+ * Squares lean away from the cursor.
  */
-export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | null }) {
+export function Portrait({ src }: { src: string }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [open, setOpen] = useState(false);
-  const hasSheet = sheet !== null && sheet.months.some(Boolean);
 
   // Live values the animation loop reads without re-rendering React.
   const live = useRef({
     pointer: { x: -9999, y: -9999 },
-    origin: { x: 0, y: 0 },
     repel: 0, // 0..1, eases in when the pointer is over the portrait
     repelTarget: 0,
-    dissolve: 0, // 0..1, portrait -> photo sheet
-    dissolveTarget: 0,
     reduced: false,
   });
 
@@ -47,7 +34,7 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
 
     let tiles: Tile[] = [];
     let size = 0;
-    let ink = "#1d2619";
+    let ink = "#2d5bb9";
     // Light is the default; dark only when chosen with the toggle (<html data-theme>).
     const isDark = () => document.documentElement.dataset.theme === "dark";
     let dark = isDark();
@@ -60,8 +47,11 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
     };
 
     const build = () => {
-      if (!img) return;
-      size = wrap.clientWidth;
+      // Next.js hides this page instead of removing it when you go to another one, and a
+      // hidden box is 0 wide. Wait for a real width; the ResizeObserver calls this again.
+      const width = wrap.clientWidth;
+      if (!img || width < CELL) return;
+      size = width;
       const dpr = window.devicePixelRatio || 1;
       canvas.width = Math.round(size * dpr);
       canvas.height = Math.round(size * dpr);
@@ -114,8 +104,8 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
           const weight = positive ? light : 1 - light;
           const fade = row > fadeStart ? 1 - (row - fadeStart) / (n - fadeStart) : 1;
           const s = CELL * (0.14 + 0.72 * weight ** 1.1) * fade;
-          if (s < 0.9) continue;
-          tiles.push({ x: pad + col * CELL + CELL / 2, y: pad + row * CELL + CELL / 2, size: s, dist: 0 });
+          if (s < 0.6) continue;
+          tiles.push({ x: pad + col * CELL + CELL / 2, y: pad + row * CELL + CELL / 2, size: s });
         }
       }
       draw();
@@ -124,8 +114,7 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
     const draw = () => {
       ctx.clearRect(0, 0, size, size);
       ctx.fillStyle = ink;
-      const { pointer, origin, repel, dissolve, reduced } = state;
-      const maxDist = size * 1.2;
+      const { pointer, repel, reduced } = state;
       for (const t of tiles) {
         let { x, y } = t;
         let s = t.size;
@@ -140,12 +129,6 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
             s *= 1 - f * 0.45;
           }
         }
-        if (dissolve > 0.001) {
-          // A wave that starts where the cursor came in and rolls outward.
-          const d = Math.hypot(t.x - origin.x, t.y - origin.y) / maxDist;
-          const k = reduced ? dissolve : easeInOut(clamp01((dissolve - d * 0.55) / 0.45));
-          s *= 1 - k;
-        }
         if (s < 0.4) continue;
         ctx.fillRect(x - s / 2, y - s / 2, s, s);
       }
@@ -157,12 +140,9 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
       const step = (cur: number, target: number, ms: number) =>
         cur < target ? Math.min(target, cur + dt / ms) : Math.max(target, cur - dt / ms);
       state.repel = step(state.repel, state.repelTarget, 220);
-      state.dissolve = state.reduced
-        ? state.dissolveTarget
-        : step(state.dissolve, state.dissolveTarget, DISSOLVE_MS);
       draw();
       // Stop the loop once everything has arrived; pointer moves restart it.
-      const settled = state.repel === state.repelTarget && state.dissolve === state.dissolveTarget;
+      const settled = state.repel === state.repelTarget;
       frame = settled ? 0 : requestAnimationFrame(tick);
       if (settled) last = 0;
     };
@@ -177,12 +157,7 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
     const onEnter = (e: PointerEvent) => {
       if (e.pointerType === "touch") return;
       state.pointer = local(e);
-      state.origin = local(e);
       state.repelTarget = 1;
-      if (hasSheet) {
-        state.dissolveTarget = 1;
-        setOpen(true);
-      }
       kick();
     };
     const onMove = (e: PointerEvent) => {
@@ -193,8 +168,6 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
     };
     const onLeave = () => {
       state.repelTarget = 0;
-      state.dissolveTarget = 0;
-      setOpen(false);
       kick();
     };
 
@@ -226,6 +199,7 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
     themeWatch.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     motionQuery.addEventListener("change", onMotion);
     return () => {
+      image.onload = null; // the photo may still be loading
       cancelAnimationFrame(frame);
       resize.disconnect();
       wrap.removeEventListener("pointerenter", onEnter);
@@ -234,34 +208,11 @@ export function Portrait({ src, sheet }: { src: string; sheet: JournalYear | nul
       themeWatch.disconnect();
       motionQuery.removeEventListener("change", onMotion);
     };
-  }, [src, hasSheet]);
+  }, [src]);
 
   return (
-    <div className="portrait">
-      <div ref={wrapRef} className={`portrait-stage${open ? " is-open" : ""}`}>
-        <canvas
-          ref={canvasRef}
-          role="img"
-          aria-label="Portrait of Hong Khai Nguyen, drawn in small squares"
-        />
-        {hasSheet && (
-          <Link href="/photos" className="sheet" tabIndex={-1} aria-hidden={!open}>
-            {sheet!.months.map((photo, i) => (
-              <span key={i} className="sheet-cell" style={{ "--i": i } as React.CSSProperties}>
-                {photo ? (
-                  <Image src={photo.src} alt="" fill sizes="96px" />
-                ) : (
-                  <span className="sheet-empty">{MONTHS[i]}</span>
-                )}
-              </span>
-            ))}
-          </Link>
-        )}
-      </div>
-      <Link href="/photos" className="pill">
-        {hasSheet ? `${sheet!.year}, one photo a month` : "Photo journal"}
-        <span aria-hidden="true"> →</span>
-      </Link>
+    <div ref={wrapRef} className="portrait">
+      <canvas ref={canvasRef} role="img" aria-label="Portrait of Hong Khai Nguyen, drawn in small squares" />
     </div>
   );
 }
