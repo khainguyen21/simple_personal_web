@@ -16,7 +16,7 @@ import type { JournalEntry } from "./months";
 
 // Starter sentences, taken from the resume and this repo. Rewrite them in your own words.
 const entries: JournalEntry[] = [
-  { month: "2026-12", note: "Got into the SETI Institute’s community college internship program.", draft: true },
+  { month: "2026-12", note: "Got into the SETI Institute’s community college internship program." },
   { month: "2026-11", note: "Rebuilt this website in Next.js." },
   { month: "2026-09", note: "Became vice president of the EVC CS Club." },
   { month: "2025-09", note: "Started tutoring Java, one student at a time." },

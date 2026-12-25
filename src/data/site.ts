@@ -63,13 +63,11 @@ export const profile = {
 // Newest first. Dates and details come from the resume.
 const allWork: Entry[] = [
   {
-    // Remove `draft` once SETI's formal offer arrives, and add this to the resume too.
-    draft: true,
+    // Take "Incoming" off when it starts in January 2027. Not on the resume yet.
     when: { from: "2027-01", to: "2027-05" },
-    role: "Data Science Intern",
+    role: "Incoming Data Science Intern",
     name: "SETI Institute",
     href: "https://www.seti.org/",
-    // No screenshot while this is a draft: files in public/ go live even when the entry doesn't.
     preview: {
       title: "SETI Institute",
       description: "A nonprofit research institute that studies life in the universe.",
