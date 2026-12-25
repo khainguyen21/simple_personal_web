@@ -1,15 +1,13 @@
 import Image from "next/image";
+import Link from "next/link";
+import { hostOf } from "@/data/hostOf";
 import type { Preview } from "@/data/site";
 
-function hostOf(href: string) {
-  try {
-    return new URL(href).hostname.replace(/^www\./, "");
-  } catch {
-    return href;
-  }
-}
-
-/** An underlined link that shows a small card about where it goes on hover or focus. */
+/**
+ * An underlined link that shows a small card about where it goes on hover or keyboard focus.
+ * The card sits to the right of the column, so the link needs a positioned parent whose
+ * right edge is the column's (see "Link previews" in globals.css).
+ */
 export function PreviewLink({
   href,
   preview,
@@ -19,16 +17,20 @@ export function PreviewLink({
   preview?: Preview;
   children: React.ReactNode;
 }) {
-  const external = href.startsWith("http");
+  // "/journal" is a page on this site; "/resume.pdf" is a file, which opens like an outside link.
+  const isPage = href.startsWith("/") && !href.includes(".");
+  const newTab = !isPage && !href.startsWith("mailto:");
   return (
     <span className="preview">
-      <a
-        className="inline-link"
-        href={href}
-        {...(external ? { target: "_blank", rel: "noopener" } : {})}
-      >
-        {children}
-      </a>
+      {isPage ? (
+        <Link className="inline-link" href={href}>
+          {children}
+        </Link>
+      ) : (
+        <a className="inline-link" href={href} {...(newTab ? { target: "_blank", rel: "noopener" } : {})}>
+          {children}
+        </a>
+      )}
       {preview && (
         <span className="preview-card" aria-hidden="true">
           {preview.image ? (

@@ -2,9 +2,9 @@
 
 Next.js (App Router), no UI libraries. Two pages:
 
-- `/` — name, short bio, work, projects. The portrait on the left is drawn as small
-  squares; hovering it dissolves into the latest year of the photo journal.
-- `/photos` — the photo journal: one photo for every month, a row of twelve per year.
+- `/` — name, short bio, links, work, projects and the newest journal months, in one column.
+  The portrait is drawn as small squares.
+- `/journal` — one sentence for every month, with a photo if there is one.
 
 ## Run it
 
@@ -12,6 +12,7 @@ Next.js (App Router), no UI libraries. Two pages:
 npm install
 npm run dev      # http://localhost:3000
 npm run build    # production build
+npm test         # date labels and journal grouping
 ```
 
 ## Edit things
@@ -19,29 +20,35 @@ npm run build    # production build
 | What | Where |
 | --- | --- |
 | Bio, work and projects timeline, links | `src/data/site.ts` (bio sentence is in `src/app/page.tsx`) |
-| Journal photos | `public/photos/` + `src/data/photos.ts` |
+| Journal | `src/data/journal.ts`, photos in `public/photos/` |
 | Colours (light and dark) | top of `src/app/globals.css` |
 | Resume | `public/hong-khai-nguyen-resume.pdf` |
 | Portrait | `public/portrait-cutout.png` (a PNG with a transparent background) |
 
-### Adding a journal photo
+### Adding a month to the journal
 
-1. Export it as JPG, about 2000px on the long side, and save it as
-   `public/photos/YYYY-MM.jpg` (e.g. `2021-03.jpg`).
-2. Add a line to `journal` in `src/data/photos.ts`:
-   ```ts
-   { month: "2021-03", src: "/photos/2021-03.jpg", place: "San Jose", alt: "Cherry blossoms on campus" },
-   ```
+Add a line to `entries` in `src/data/journal.ts`:
 
-Months without a photo show as empty dashed frames, so you can fill the years in any order.
-The four newest photos also appear on the home page under "Lately"; that row stays hidden until
-the first photo is added.
+```ts
+{ month: "2027-01", note: "What happened, or what you learned." },
+```
+
+For a photo, save a JPG (about 2000px on the long side) as `public/photos/2027-01.jpg` and add
+`photo: { src: "/photos/2027-01.jpg", alt: "What the photo shows", place: "San Jose" }` to that line.
+Gaps are fine: a month without an entry is a small dot in its year's row of twelve.
 
 ### Adding to Work or Projects
 
-Add an entry to `work` or `projects` in `src/data/site.ts`, newest first. `when` is the left column
-(`"2026"`, `"2025 – now"`, or `"Live"` for something people use today), `note` is one line about what
-you did, and `stack` lists the tools for a project.
+Add an entry in `src/data/site.ts`, newest first. `when` is `{ from: "2026-09" }` for something still
+going on, `{ from: "2025-01", to: "2025-05" }` for something finished, or `"live"` for a project
+people use today. `note` is one line about what you did, and `stack` lists a project's tools.
+A project's `reason` (why you built it) is a list of short paragraphs, shown in a card behind its
+"Why I built it" button.
+
+### Drafts
+
+`draft: true` on a work or journal entry shows it with `npm run dev` but not on the live site. The
+text is still readable by anyone who can see this repo on GitHub.
 
 ## Deploy
 
