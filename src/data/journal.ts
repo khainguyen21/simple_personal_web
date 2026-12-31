@@ -16,15 +16,15 @@ import type { JournalEntry } from "./months";
 
 // Written simply, like a real journal. It doesn't have to be perfect English.
 const entries: JournalEntry[] = [
-  { month: "2026-12", note: "Got into the SETI internship!! and also added days off to the tutor site." },
-  { month: "2026-11", note: "Remade this website, and made the tutor site look like campus signs." },
+  { month: "2026-12", note: "Got into the SETI internship!! and also added days off to the EVC tutor website." },
+  { month: "2026-11", note: "Sent my applications to UC Berkeley, UCLA, UC San Diego, UC Irvine, UC Santa Barbara, UC Davis and San Jose State, fingers crossed! Also redesigned this website and the EVC tutor website." },
   { month: "2026-10", note: "Busy month, I built a shift planner, joined a Stanford science group, and made a shopping helper at Cal Hacks." },
   { month: "2026-09", note: "Went to HackMIT all the way in Boston!! didn’t win but I’m proud, and I was CS Club vice president this fall." },
   { month: "2026-08", note: "Added “Available now” so students can see who’s free." },
-  { month: "2026-07", note: "Made AI read a picture of a schedule for the tutor site." },
+  { month: "2026-07", note: "Made AI read a picture of a schedule for the EVC tutor website." },
   { month: "2026-06", note: "2nd place at the Berkeley AI Hackathon, my first win!! our robot can jab." },
   { month: "2026-05", note: "Tried to make AI fill in the schedule for us." },
-  { month: "2026-04", note: "Started rebuilding the tutor schedule website." },
+  { month: "2026-04", note: "Started rebuilding the EVC tutor website." },
   { month: "2025-10", note: "My first hackathon ever! we made an AI tutor, didn’t win but it was so fun." },
   { month: "2025-09", note: "Started tutoring Java, one student at a time, and learned Git from Amigoscode on YouTube." },
   { month: "2025-08", note: "Learned some SQL from Amigoscode on YouTube." },
@@ -36,7 +36,7 @@ const entries: JournalEntry[] = [
   { month: "2023-05", note: "Finished my first year at NAIT." },
   { month: "2022-09", note: "Started computer engineering at NAIT." },
   { month: "2022-06", note: "Finished high school, with honors!" },
-  { month: "2019-09", note: "Left Vietnam for the first time to study abroad in Canada, at M. E. LaZerte High School in Edmonton, Alberta. My journey starts from there." },
+  { month: "2019-09", note: "First time leaving Vietnam! I went to Canada for high school, at M. E. LaZerte in Edmonton." },
 ];
 
 export const journal = entries.filter((e) => !e.draft || process.env.NODE_ENV !== "production");
