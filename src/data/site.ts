@@ -75,12 +75,20 @@ const allWork: Entry[] = [
     note: "Data science research in Python, January to May 2027.",
   },
   {
-    when: { from: "2026-09" },
+    // Not on the resume.
+    when: { from: "2026-10", to: "2026-11" },
+    role: "Participant",
+    name: "Stanford Science Small Groups",
+    note: "Weekly research training with a Stanford mentor.",
+  },
+  {
+    // A role for one term. Add a new entry if there's another one in spring 2027.
+    when: { from: "2026-09", to: "2026-12" },
     role: "Vice President",
     name: "EVC CS Club",
     href: "https://www.instagram.com/evccsc/",
     preview: clubPreview,
-    note: "Co-planning this year’s meetings, from Python basics to LeetCode and AI.",
+    note: "Co-planned the fall meetings, from Python basics to LeetCode and AI.",
   },
   {
     when: { from: "2025-09" },
@@ -132,7 +140,6 @@ export const projects: Entry[] = [
       description: "Search tutors by course and see who’s free right now. Used by 50+ students.",
       image: "/previews/evc-tutor-schedule.jpg",
     },
-    context: "since April 2026",
     note: "Find a free tutor on campus.",
     reason: [
       "I’m a tutor at Evergreen Valley College, my community college. Our schedule was a sheet of paper that my manager typed, printed and taped outside the tutoring room.",
@@ -141,6 +148,13 @@ export const projects: Entry[] = [
       "My manager trusts paper, so I kept a print button. Each printout has a QR code to the site.",
     ],
     stack: ["Next.js", "TypeScript", "Supabase", "Prisma"],
+  },
+  {
+    when: { from: "2026", to: "2026" },
+    name: "gomdori",
+    context: "Cal Hacks 13.0",
+    note: "Helps you shop on Amazon for project parts.",
+    stack: ["TypeScript", "React", "FastAPI", "Claude"],
   },
   {
     when: { from: "2026", to: "2026" },
