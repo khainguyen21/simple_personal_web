@@ -132,6 +132,7 @@ export const projects: Entry[] = [
       description: "Search tutors by course and see who’s free right now. Used by 50+ students.",
       image: "/previews/evc-tutor-schedule.jpg",
     },
+    context: "since April 2026",
     note: "Find a free tutor on campus.",
     reason: [
       "I’m a tutor at Evergreen Valley College, my community college. Our schedule was a sheet of paper that my manager typed, printed and taped outside the tutoring room.",
@@ -150,12 +151,12 @@ export const projects: Entry[] = [
       description: "A leg sensor detects a freeze, and the phone app plays a steady beat.",
       image: "/previews/ontrack.jpg",
     },
-    context: "HackMIT",
+    context: "HackMIT 2026",
     note: "Phone app for Parkinson’s freezing.",
     reason: [
       "I worked at a pharmacy for three years. One day, someone with Parkinson’s stopped in the middle of the floor and couldn’t move. It’s called freezing of gait.",
       "A steady beat, like a metronome, can help people start walking again. But during a freeze, they can’t turn one on.",
-      "So at HackMIT, my team made a beat that starts on its own. A leg sensor detects the freeze, and I built the phone app.",
+      "So at HackMIT 2026, my team made a beat that starts on its own. A leg sensor detects the freeze, and I built the phone app.",
       "I kept removing settings until one button was left: a giant STOP, easy to press with shaky hands.",
     ],
     stack: ["React Native", "TypeScript"],
@@ -168,8 +169,13 @@ export const projects: Entry[] = [
       title: "RoboJab",
       description: "Four of us turned phone video into a control policy for a Unitree G1 robot.",
     },
-    context: "2nd place, UC Berkeley AI Hackathon",
+    context: "2nd place, UC Berkeley AI Hackathon 2026",
     note: "Teaches a humanoid robot from phone video.",
+    reason: [
+      "I teamed up at random for the UC Berkeley AI Hackathon 2026.",
+      "We talked through our ideas, then chose the track sponsored by Unitree, a robot maker. We rebuilt our project to fit it.",
+      "The result turns phone video into a control policy (the rules a robot follows to move) for the Unitree G1 humanoid. I recorded and prepared the training videos.",
+    ],
     stack: ["Unitree G1"],
   },
   {
