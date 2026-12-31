@@ -26,15 +26,17 @@ const entries: JournalEntry[] = [
   { month: "2026-05", note: "Tried to make AI fill in the schedule for us." },
   { month: "2026-04", note: "Started rebuilding the tutor schedule website." },
   { month: "2025-10", note: "My first hackathon ever! we made an AI tutor, didn’t win but it was so fun." },
-  { month: "2025-09", note: "Started tutoring Java, one student at a time." },
-  { month: "2025-08", note: "Took an online SQL course." },
-  { month: "2025-07", note: "Took an online Spring course." },
+  { month: "2025-09", note: "Started tutoring Java, one student at a time, and learned Git from Amigoscode on YouTube." },
+  { month: "2025-08", note: "Learned some SQL from Amigoscode on YouTube." },
+  { month: "2025-07", note: "Learned Spring Boot, Maven and testing from Amigoscode on YouTube." },
+  { month: "2025-06", note: "Started learning more Java from Amigoscode on YouTube." },
   { month: "2025-01", note: "Started helping data science students with Python." },
   { month: "2024-01", note: "Started at Evergreen Valley and led a team building a little robot tank." },
   { month: "2023-09", note: "Got a job at a pharmacy, so much insurance stuff to learn." },
   { month: "2023-05", note: "Finished my first year at NAIT." },
   { month: "2022-09", note: "Started computer engineering at NAIT." },
   { month: "2022-06", note: "Finished high school, with honors!" },
+  { month: "2019-09", note: "Left Vietnam for the first time to study abroad in Canada, at M. E. LaZerte High School in Edmonton, Alberta. My journey starts from there." },
 ];
 
 export const journal = entries.filter((e) => !e.draft || process.env.NODE_ENV !== "production");
