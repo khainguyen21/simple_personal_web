@@ -111,6 +111,11 @@ const allWork: Entry[] = [
     when: { from: "2023-09", to: "2026-08" },
     role: "Pharmacy Clerk",
     name: "Wellness Pharmacy",
+    href: "https://www.wellnesspharmacylg.com/",
+    preview: {
+      title: "Wellness Pharmacy",
+      description: "An independent neighborhood pharmacy in Campbell, California.",
+    },
     note: "Handled prescriptions, fixed insurance claims and explained coverage to patients.",
   },
 ];
