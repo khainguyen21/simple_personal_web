@@ -36,7 +36,12 @@ const entries: JournalEntry[] = [
   { month: "2023-05", note: "Finished my first year at NAIT." },
   { month: "2022-09", note: "Started computer engineering at NAIT." },
   { month: "2022-06", note: "Finished high school, with honors!" },
-  { month: "2019-09", note: "First time leaving Vietnam! I went to Canada for high school, at M. E. LaZerte in Edmonton." },
+  { month: "2019-12", note: "Bought my first ever sneakers, Jordans!!" },
+  { month: "2019-09", note: "Started high school at M. E. LaZerte." },
+  { month: "2019-08", note: "Flew to Edmonton, Canada on the 20th. First time leaving Vietnam!" },
+  { month: "2019-07", note: "Got to Ace (Quán Quân) in PUBG Mobile, on my iPhone since I had no PC!! Also hit the gym with my friend and hung out with all my friends." },
+  { month: "2019-06", note: "Played so much PES on my phone." },
+  { month: "2019-05", note: "Went to a soccer competition with my best friend and we got 1st place!! met a Vietnam pro player too. Also ate out with my classmates from grade 6 to 9." },
 ];
 
 export const journal = entries.filter((e) => !e.draft || process.env.NODE_ENV !== "production");
